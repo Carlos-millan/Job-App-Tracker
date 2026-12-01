@@ -1,35 +1,94 @@
+import { useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { router } from "expo-router";
+
 import { useApplications } from "../context/ApplicationContext";
 
 export default function HomeScreen() {
   const { applications } = useApplications();
 
+  const [filter, setFilter] = useState("All");
+
+  const filteredApplications =
+    filter === "All"
+      ? applications
+      : applications.filter((app) => app.status === filter);
+
+  const sortedApplications = [...filteredApplications].sort((a, b) =>
+    b.dateApplied.localeCompare(a.dateApplied),
+  );
+
+  const summary = {
+    total: applications.length,
+
+    applied: applications.filter((a) => a.status === "Applied").length,
+
+    interview: applications.filter((a) => a.status === "Interview").length,
+
+    offer: applications.filter((a) => a.status === "Offer").length,
+
+    rejected: applications.filter((a) => a.status === "Rejected").length,
+  };
+
+  const filters = ["All", "Applied", "Interview", "Offer", "Rejected"];
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Job Application Tracker</Text>
 
-      <Pressable style={styles.button} onPress={() => router.push("/add")}>
-        <Text style={styles.buttonText}>Add Application</Text>
+      {/* Summary */}
+      <View style={styles.summary}>
+        <Text>Total: {summary.total}</Text>
+
+        <Text>Applied: {summary.applied}</Text>
+
+        <Text>Interview: {summary.interview}</Text>
+
+        <Text>Offer: {summary.offer}</Text>
+
+        <Text>Rejected: {summary.rejected}</Text>
+      </View>
+
+      {/* Filters */}
+      <View style={styles.filterRow}>
+        {filters.map((item) => (
+          <Pressable
+            key={item}
+            style={[
+              styles.filterButton,
+
+              filter === item && styles.activeFilter,
+            ]}
+            onPress={() => setFilter(item)}
+          >
+            <Text>{item}</Text>
+          </Pressable>
+        ))}
+      </View>
+
+      <Pressable style={styles.addButton} onPress={() => router.push("/add")}>
+        <Text style={styles.addButtonText}>Add Application</Text>
       </Pressable>
 
-      {applications.length === 0 ? (
-        <Text style={styles.emptyText}>No applications yet.</Text>
+      {sortedApplications.length === 0 ? (
+        <Text style={styles.emptyText}>No applications found.</Text>
       ) : (
         <FlatList
-          data={applications}
+          data={sortedApplications}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
-            <View style={styles.card}>
-              <Text style={styles.company}>{item.company}</Text>
+            <Pressable onPress={() => router.push(`/edit/${item.id}`)}>
+              <View style={styles.card}>
+                <Text style={styles.company}>{item.company}</Text>
 
-              <Text>{item.jobTitle}</Text>
+                <Text>{item.jobTitle}</Text>
 
-              <Text>{item.status}</Text>
+                <Text>{item.status}</Text>
 
-              <Text>{item.dateApplied}</Text>
-            </View>
+                <Text>{item.dateApplied}</Text>
+              </View>
+            </Pressable>
           )}
         />
       )}
@@ -49,17 +108,44 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
 
-  button: {
+  summary: {
+    marginBottom: 20,
+    padding: 15,
+    borderWidth: 1,
+    borderRadius: 10,
+    borderColor: "#ddd",
+  },
+
+  filterRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginBottom: 20,
+  },
+
+  filterButton: {
+    borderWidth: 1,
+    borderColor: "#ddd",
+    padding: 10,
+    borderRadius: 8,
+    marginRight: 8,
+    marginBottom: 8,
+  },
+
+  activeFilter: {
+    backgroundColor: "#bfdbfe",
+  },
+
+  addButton: {
     backgroundColor: "#2563eb",
-    padding: 12,
+    padding: 14,
     borderRadius: 8,
     marginBottom: 20,
   },
 
-  buttonText: {
-    color: "#fff",
+  addButtonText: {
+    color: "white",
     textAlign: "center",
-    fontWeight: "600",
+    fontWeight: "bold",
   },
 
   emptyText: {
@@ -71,13 +157,14 @@ const styles = StyleSheet.create({
   card: {
     borderWidth: 1,
     borderColor: "#ddd",
-    padding: 12,
-    borderRadius: 8,
+    borderRadius: 10,
+    padding: 15,
     marginBottom: 12,
   },
 
   company: {
     fontWeight: "bold",
-    fontSize: 16,
+    fontSize: 18,
+    marginBottom: 5,
   },
 });

@@ -1,13 +1,17 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { router } from "expo-router";
-import { Controller, useForm } from "react-hook-form";
 import {
     Pressable,
+    SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
-    TextInput
 } from "react-native";
+
+import { router } from "expo-router";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+
+import ApplicationForm from "../components/ApplicationForm";
 
 import {
     ApplicationFormData,
@@ -25,6 +29,7 @@ export default function AddScreen() {
     formState: { errors },
   } = useForm<ApplicationFormData>({
     resolver: zodResolver(applicationSchema),
+
     defaultValues: {
       company: "",
       jobTitle: "",
@@ -50,113 +55,43 @@ export default function AddScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Add Application</Text>
-
-      <Text style={styles.label}>Company</Text>
-      <Controller
-        control={control}
-        name="company"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={styles.input}
-            value={value}
-            onChangeText={onChange}
-          />
-        )}
-      />
-      {errors.company && (
-        <Text style={styles.error}>{errors.company.message}</Text>
-      )}
-
-      <Text style={styles.label}>Job Title</Text>
-      <Controller
-        control={control}
-        name="jobTitle"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={styles.input}
-            value={value}
-            onChangeText={onChange}
-          />
-        )}
-      />
-      {errors.jobTitle && (
-        <Text style={styles.error}>{errors.jobTitle.message}</Text>
-      )}
-
-      <Text style={styles.label}>Location</Text>
-      <Controller
-        control={control}
-        name="location"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={styles.input}
-            value={value}
-            onChangeText={onChange}
-          />
-        )}
-      />
-      {errors.location && (
-        <Text style={styles.error}>{errors.location.message}</Text>
-      )}
-
-      <Text style={styles.label}>Date Applied</Text>
-      <Controller
-        control={control}
-        name="dateApplied"
-        render={({ field: { onChange, value } }) => (
-          <TextInput
-            style={styles.input}
-            placeholder="YYYY-MM-DD"
-            value={value}
-            onChangeText={onChange}
-          />
-        )}
-      />
-      {errors.dateApplied && (
-        <Text style={styles.error}>{errors.dateApplied.message}</Text>
-      )}
-
-      <Pressable
-        style={styles.button}
-        onPress={() => {
-          handleSubmit(onSubmit)();
-        }}
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.buttonText}>Save Application</Text>
-      </Pressable>
-    </ScrollView>
+        <Text style={styles.title}>Add Application</Text>
+
+        <ApplicationForm control={control} errors={errors} />
+
+        <Pressable
+          style={styles.button}
+          onPress={() => {
+            handleSubmit(onSubmit)();
+          }}
+        >
+          <Text style={styles.buttonText}>Save Application</Text>
+        </Pressable>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
+
   container: {
     padding: 20,
+    paddingTop: 50,
+    paddingBottom: 40,
   },
 
   title: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: "bold",
-    marginBottom: 20,
-  },
-
-  label: {
-    marginBottom: 5,
-    fontWeight: "600",
-  },
-
-  input: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
-    padding: 10,
-    marginBottom: 10,
-  },
-
-  error: {
-    color: "red",
-    marginBottom: 10,
+    marginBottom: 25,
   },
 
   button: {
@@ -164,11 +99,13 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 8,
     marginTop: 20,
+    marginBottom: 20,
   },
 
   buttonText: {
     color: "#fff",
     textAlign: "center",
     fontWeight: "bold",
+    fontSize: 16,
   },
 });
