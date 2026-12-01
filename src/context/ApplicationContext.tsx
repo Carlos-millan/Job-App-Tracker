@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 
+import { Application } from "../types/Application";
+
 import {
     loadApplications,
     saveApplications,
 } from "../storage/applicationStorage";
-import { Application } from "../types/Application";
 
 interface ApplicationContextType {
   applications: Application[];
@@ -14,6 +15,8 @@ interface ApplicationContextType {
   updateApplication: (application: Application) => void;
 
   deleteApplication: (id: string) => void;
+
+  getApplication: (id: string) => Application | undefined;
 }
 
 const ApplicationContext = createContext<ApplicationContextType | null>(null);
@@ -55,6 +58,10 @@ export const ApplicationProvider = ({
     setApplications((prev) => prev.filter((app) => app.id !== id));
   };
 
+  const getApplication = (id: string) => {
+    return applications.find((app) => app.id === id);
+  };
+
   return (
     <ApplicationContext.Provider
       value={{
@@ -62,6 +69,7 @@ export const ApplicationProvider = ({
         addApplication,
         updateApplication,
         deleteApplication,
+        getApplication,
       }}
     >
       {children}
