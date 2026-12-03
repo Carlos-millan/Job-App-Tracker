@@ -3,6 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { router } from "expo-router";
 
+import { STATUS_COLORS } from "../constants/statuses";
 import { useApplications } from "../context/ApplicationContext";
 
 export default function HomeScreen() {
@@ -84,7 +85,14 @@ export default function HomeScreen() {
 
                 <Text>{item.jobTitle}</Text>
 
-                <Text>{item.status}</Text>
+                <Text
+                  style={{
+                    color: STATUS_COLORS[item.status],
+                    fontWeight: "bold",
+                  }}
+                >
+                  {item.status}
+                </Text>
 
                 <Text>{item.dateApplied}</Text>
               </View>

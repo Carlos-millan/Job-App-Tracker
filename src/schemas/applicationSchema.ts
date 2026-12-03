@@ -25,7 +25,9 @@ export const applicationSchema = z
 
     salaryMax: z.string().regex(/^\d*$/, "Numbers only, no $ or commas"),
 
-    interviewDate: z.string(),
+    interviewDate: z
+      .string()
+      .regex(/^$|^\d{4}-\d{2}-\d{2}$/, "Use the format YYYY-MM-DD"),
 
     offerAmount: z.string().regex(/^\d*$/, "Numbers only"),
 

@@ -1,4 +1,6 @@
 import {
+    KeyboardAvoidingView,
+    Platform,
     Pressable,
     SafeAreaView,
     ScrollView,
@@ -56,23 +58,28 @@ export default function AddScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView
-        contentContainerStyle={styles.container}
-        showsVerticalScrollIndicator={false}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <Text style={styles.title}>Add Application</Text>
-
-        <ApplicationForm control={control} errors={errors} />
-
-        <Pressable
-          style={styles.button}
-          onPress={() => {
-            handleSubmit(onSubmit)();
-          }}
+        <ScrollView
+          contentContainerStyle={styles.container}
+          showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.buttonText}>Save Application</Text>
-        </Pressable>
-      </ScrollView>
+          <Text style={styles.title}>Add Application</Text>
+
+          <ApplicationForm control={control} errors={errors} />
+
+          <Pressable
+            style={styles.button}
+            onPress={() => {
+              handleSubmit(onSubmit)();
+            }}
+          >
+            <Text style={styles.buttonText}>Save Application</Text>
+          </Pressable>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

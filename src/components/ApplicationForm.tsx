@@ -23,7 +23,7 @@ export default function ApplicationForm({ control, errors }: Props) {
         name="company"
         render={({ field }) => (
           <TextInput
-            style={styles.input}
+            style={[styles.input, errors.company && styles.inputError]}
             value={field.value}
             onChangeText={field.onChange}
           />
@@ -38,7 +38,7 @@ export default function ApplicationForm({ control, errors }: Props) {
         name="jobTitle"
         render={({ field }) => (
           <TextInput
-            style={styles.input}
+            style={[styles.input, errors.jobTitle && styles.inputError]}
             value={field.value}
             onChangeText={field.onChange}
           />
@@ -53,7 +53,7 @@ export default function ApplicationForm({ control, errors }: Props) {
         name="location"
         render={({ field }) => (
           <TextInput
-            style={styles.input}
+            style={[styles.input, errors.location && styles.inputError]}
             value={field.value}
             onChangeText={field.onChange}
           />
@@ -68,7 +68,7 @@ export default function ApplicationForm({ control, errors }: Props) {
         name="dateApplied"
         render={({ field }) => (
           <TextInput
-            style={styles.input}
+            style={[styles.input, errors.dateApplied && styles.inputError]}
             placeholder="YYYY-MM-DD"
             value={field.value}
             onChangeText={field.onChange}
@@ -108,7 +108,7 @@ export default function ApplicationForm({ control, errors }: Props) {
         name="salaryMin"
         render={({ field }) => (
           <TextInput
-            style={styles.input}
+            style={[styles.input, errors.salaryMin && styles.inputError]}
             keyboardType="numeric"
             value={field.value}
             onChangeText={field.onChange}
@@ -116,13 +116,15 @@ export default function ApplicationForm({ control, errors }: Props) {
         )}
       />
 
+      <Text style={styles.error}>{errors.salaryMin?.message}</Text>
+
       <Text>Salary Maximum</Text>
       <Controller
         control={control}
         name="salaryMax"
         render={({ field }) => (
           <TextInput
-            style={styles.input}
+            style={[styles.input, errors.salaryMax && styles.inputError]}
             keyboardType="numeric"
             value={field.value}
             onChangeText={field.onChange}
@@ -142,7 +144,10 @@ export default function ApplicationForm({ control, errors }: Props) {
             name="interviewDate"
             render={({ field }) => (
               <TextInput
-                style={styles.input}
+                style={[
+                  styles.input,
+                  errors.interviewDate && styles.inputError,
+                ]}
                 placeholder="YYYY-MM-DD"
                 value={field.value}
                 onChangeText={field.onChange}
@@ -164,7 +169,7 @@ export default function ApplicationForm({ control, errors }: Props) {
             name="offerAmount"
             render={({ field }) => (
               <TextInput
-                style={styles.input}
+                style={[styles.input, errors.offerAmount && styles.inputError]}
                 keyboardType="numeric"
                 value={field.value}
                 onChangeText={field.onChange}
@@ -184,7 +189,7 @@ export default function ApplicationForm({ control, errors }: Props) {
         name="contactEmail"
         render={({ field }) => (
           <TextInput
-            style={styles.input}
+            style={[styles.input, errors.contactEmail && styles.inputError]}
             value={field.value}
             onChangeText={field.onChange}
           />
@@ -201,7 +206,11 @@ export default function ApplicationForm({ control, errors }: Props) {
         name="notes"
         render={({ field }) => (
           <TextInput
-            style={[styles.input, styles.notes]}
+            style={[
+              styles.input,
+              styles.notes,
+              errors.notes && styles.inputError,
+            ]}
             multiline
             value={field.value}
             onChangeText={field.onChange}
@@ -249,5 +258,9 @@ const styles = StyleSheet.create({
 
   selectedStatus: {
     backgroundColor: "#bfdbfe",
+  },
+  inputError: {
+    borderColor: "#dc2626",
+    borderWidth: 2,
   },
 });

@@ -1,5 +1,7 @@
 import {
     Alert,
+    KeyboardAvoidingView,
+    Platform,
     Pressable,
     SafeAreaView,
     ScrollView,
@@ -91,24 +93,29 @@ export default function EditScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.title}>Edit Application</Text>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <ScrollView contentContainerStyle={styles.container}>
+          <Text style={styles.title}>Edit Application</Text>
 
-        <ApplicationForm control={control} errors={errors} />
+          <ApplicationForm control={control} errors={errors} />
 
-        <Pressable
-          style={styles.saveButton}
-          onPress={() => {
-            handleSubmit(onSubmit)();
-          }}
-        >
-          <Text style={styles.buttonText}>Save Changes</Text>
-        </Pressable>
+          <Pressable
+            style={styles.saveButton}
+            onPress={() => {
+              handleSubmit(onSubmit)();
+            }}
+          >
+            <Text style={styles.buttonText}>Save Changes</Text>
+          </Pressable>
 
-        <Pressable style={styles.deleteButton} onPress={confirmDelete}>
-          <Text style={styles.buttonText}>Delete Application</Text>
-        </Pressable>
-      </ScrollView>
+          <Pressable style={styles.deleteButton} onPress={confirmDelete}>
+            <Text style={styles.buttonText}>Delete Application</Text>
+          </Pressable>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
